@@ -1,4 +1,14 @@
 {
     "postman.settings.dotenv-detection-notification-visibility": false,
-    "kiroAgent.configureMCP": "Disabled"
+    "kiroAgent.configureMCP": "Disabled",
+    "python.analysis.extraPaths": [
+        "./app"
+    ],
+    "python.autoComplete.extraPaths": [
+        "./app"
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    "workbench.preferredDarkColorTheme": "Visual Studio Dark",
+    "workbench.preferredHighContrastLightColorTheme": "Visual Studio Dark",
+    "workbench.preferredLightColorTheme": "Default High Contrast"
 }

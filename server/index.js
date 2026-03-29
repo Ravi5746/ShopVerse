@@ -13,6 +13,7 @@ import ProductRouter from './routes/product.routes.js';
 import cartRouter from './routes/cart.routes.js';
 import adressRouter from './routes/address.routes.js';
 import orderRouter from './routes/order.routes.js';
+import reviewRouter from './routes/review.routes.js';
 dotenv.config();
 const app = express()
 app.use(cors(
@@ -35,13 +36,14 @@ app.get("/", (req, res) => {
     })
 })
 app.use('/api/user', UserRouter)
-app.use("/api/file",uploadRouter)
-app.use('/api/category',categoryRouter)
-app.use('/api/subcategory',SubCategoryRouter)
-app.use('/api/product',ProductRouter)
-app.use('/api/cart',cartRouter)
-app.use('/api/address',adressRouter)
-app.use('/api/order',orderRouter)
+app.use("/api/file", uploadRouter)
+app.use('/api/category', categoryRouter)
+app.use('/api/subcategory', SubCategoryRouter)
+app.use('/api/product', ProductRouter)
+app.use('/api/cart', cartRouter)
+app.use('/api/address', adressRouter)
+app.use('/api/review', reviewRouter)
+app.use('/api/order', orderRouter)
 connectDB().then(() => {
     app.listen(PORT, () => {
         console.log("server is running: ", PORT);

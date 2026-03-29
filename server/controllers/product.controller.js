@@ -573,3 +573,35 @@ export const getSearchSuggestions = async(req, res) => {
     })
   }
 }
+
+export const getAllProductsController = async (req, res) => {
+  try {
+    const { includeUnpublished = false } = req.body
+
+    // Query filter
+    const query = includeUnpublished ? {} : { publish: true }
+
+    // Fetch all products with populated references
+    const products = await ProductModel.find(query)
+      .populate('category')
+      .populate('subCategory')
+      .sort({ createdAt: -1 })
+
+    const totalCount = await ProductModel.countDocuments(query)
+
+    return res.json({
+      message: "All products",
+      data: products,
+      totalCount: totalCount,
+      error: false,
+      success: true
+    })
+
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message || error,
+      error: true,
+      success: false
+    })
+  }
+}

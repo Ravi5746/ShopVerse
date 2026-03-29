@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+
+# LLM
+langchain-groq
+langchain-core
+
+# Embeddings
+sentence-transformers>=3.0.0
+
+# Vector DB
+qdrant-client
+langchain-qdrant
+
+# HTTP
+httpx

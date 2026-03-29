@@ -1,0 +1,22 @@
+Testing Ping: 
+Ping request could not find host cluster0.im9b4vk.mongodb.net. Please check the name and try again.
+Testing NSLookup: 
+Non-authoritative answer:
+Server:  UnKnown
+Address:  10.117.59.27
+
+_mongodb._tcp.cluster0.im9b4vk.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-pro10wd-shard-00-01.im9b4vk.mongodb.net
+_mongodb._tcp.cluster0.im9b4vk.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-pro10wd-shard-00-02.im9b4vk.mongodb.net
+_mongodb._tcp.cluster0.im9b4vk.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-pro10wd-shard-00-00.im9b4vk.mongodb.net

@@ -133,7 +133,7 @@ export async function loginController(req, res) {
             secure: false,
             sameSite: "None"
         }
-        const updatUser= await UserModel.findByIdAndUpdate(user._id,
+        const updatUser = await UserModel.findByIdAndUpdate(user._id,
             {
                 last_login_date: new Date()
             }
@@ -206,10 +206,12 @@ export async function uplaodAvatar(req, res) {
         })
         return res.json({
             message: "profile uploaded",
-            success:true,
-            error:false,
-            data:{_id: userId,
-            avatar: upload.url}
+            success: true,
+            error: false,
+            data: {
+                _id: userId,
+                avatar: upload.url
+            }
         })
 
 
@@ -337,10 +339,10 @@ export async function verifyforgotPasswordOtp(req, res) {
             })
         }
 
-         const updateUser= await UserModel.findByIdAndUpdate(user?._id,{
-            forgot_password_expiry:"",
-            forgot_password_otp:""
-         })
+        const updateUser = await UserModel.findByIdAndUpdate(user?._id, {
+            forgot_password_expiry: "",
+            forgot_password_otp: ""
+        })
 
 
         //if otp is not expired
@@ -457,7 +459,7 @@ export async function refreshToken(req, res) {
 export async function userDetails(req, res) {
     try {
         const userId = req.userId
-        console.log("user",userId)
+        console.log("user", userId)
         const user = await UserModel.findById(userId).select("-password -refreshToken")
         return res.json({
             message: 'user deatail',

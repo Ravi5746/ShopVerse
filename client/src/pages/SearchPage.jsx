@@ -4,7 +4,7 @@ import CardLoading from '../components/CardLoading'
 import AxiosToastError from '../utils/AxiosToasterError'
 import Axios from '../utils/Custom_Axios'
 import SummaryAPI from '../comman/summaryAPI'
-import InfiniteScroll from 'react-infinite-scroller'
+import InfiniteScroll from 'react-infinite-scroll-component';
 import { useLocation } from 'react-router-dom'
 import nodataImage from '../assets/no_data.png'
 const SearchPage = () => {
@@ -12,8 +12,8 @@ const SearchPage = () => {
   const [loading, setloading] = useState(false)
   const [totalpage, setTotalpage] = useState(1)
   const [page, setPage] = useState(1)
-  const params=useLocation()
-  const searchText=params.search.slice(3)
+  const params = useLocation()
+  const searchText = params.search.slice(3)
   const loadingCardArray = new Array(10).fill(null)
   const fetchData = async () => {
     try {
@@ -22,7 +22,7 @@ const SearchPage = () => {
         ...SummaryAPI.searchProduct,
         data: {
           search: searchText,
-          page:page
+          page: page
         }
       })
       const { data: responseData } = response
@@ -52,11 +52,11 @@ const SearchPage = () => {
   }
   useEffect(() => {
     fetchData()
-  }, [page,searchText])
+  }, [page, searchText])
   const handleFetchMore = () => {
     if (totalpage > page && !loading) {
-      console.log("pageee",page)
-      setPage(prev=>prev+1)
+      console.log("pageee", page)
+      setPage(prev => prev + 1)
     }
   }
   return (
@@ -64,10 +64,10 @@ const SearchPage = () => {
       <div className='container mx-auto p-4'>
         <p className='font-semibold'>Search Results:{data.length}</p>
         <InfiniteScroll
-          hasMore={true}
-          loadMore={handleFetchMore}
-
-
+          dataLength={data.length}
+          next={handleFetchMore}
+          hasMore={page < totalpage}
+          loader={null}
         >
           <div className='bg-white py-4 grid grid-cols-1 lg:grid-cols-5 md:grid-cols-3 gap-4'>
 
@@ -78,7 +78,7 @@ const SearchPage = () => {
                 )
               })
             }
-          
+
 
 
 
@@ -96,20 +96,20 @@ const SearchPage = () => {
 
           </div>
         </InfiniteScroll>
-          {
-              //no data
-              !data[0] && !loading && (
-                <div className='flex flex-col bg-white justify-center items-center '>
-                  <img
-                   src={nodataImage}
-                   alt='no_data'
-                   className='w-full h-full max-w-xs max-h-xs'
-                  />
-                  <p className='font-semibold my-2'>No Data Found</p>
+        {
+          //no data
+          !data[0] && !loading && (
+            <div className='flex flex-col bg-white justify-center items-center '>
+              <img
+                src={nodataImage}
+                alt='no_data'
+                className='w-full h-full max-w-xs max-h-xs'
+              />
+              <p className='font-semibold my-2'>No Data Found</p>
 
-                  </div>
-              )
-            }
+            </div>
+          )
+        }
       </div>
     </section>
   )

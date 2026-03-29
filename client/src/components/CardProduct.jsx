@@ -9,6 +9,8 @@ import SummaryAPI from '../comman/summaryAPI'
 import toast from 'react-hot-toast'
 import { useGlobalContext } from '../provider/GlobalProvider'
 import AddTocartButton from './AddTocartButton'
+import { FaStar } from 'react-icons/fa'
+
 const CardProduct = ({ data }) => {
     //     const nameSlug = data?.name ? validURLConvert(data.name) : "no-name";
     // const url = `/product/${nameSlug}-${data?._id || "unknown"}`;
@@ -44,6 +46,13 @@ const CardProduct = ({ data }) => {
             <div className=' text-sm lg:text-base px-2 lg:px-0 font-normal text-ellipsis line-clamp-2 '>
                 {data.name}
             </div>
+            {data.ratings && data.ratings.count > 0 && (
+                <div className='flex items-center gap-1 px-2 lg:px-0 text-sm'>
+                    <FaStar className='text-yellow-500 w-3 h-3' />
+                    <span className='font-semibold text-xs'>{data.ratings.average}</span>
+                    <span className='text-gray-500 text-xs'>({data.ratings.count})</span>
+                </div>
+            )}
             <div className='w-fit px-2 lg:px-0 text-sm lg:text-base'>
                 {data.unit}
             </div>

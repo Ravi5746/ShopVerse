@@ -8,7 +8,11 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "migrate:ratings": "node migrations/addRatingFeature.js",
+    "migrate:ratings:rollback": "node migrations/addRatingFeature.js rollback",
+    "seed:reviews": "node migrations/seedDummyReviews.js",
+    "seed:reviews:clear": "node migrations/seedDummyReviews.js clear"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

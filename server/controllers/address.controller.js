@@ -54,7 +54,7 @@ export const updateAdressController = async (req, res) => {
         const userId = req.userId
         const updateAddress = await AddressModel.updateOne({
             _id: _id,
-            userId:userId
+            userId: userId
         },
             {
                 address_line,
@@ -63,14 +63,14 @@ export const updateAdressController = async (req, res) => {
                 country,
                 mobile,
                 pincode
-                
+
 
             })
-            return res.json({
-                message:"Adress updated",
-                error:false,
-                success:true
-            })
+        return res.json({
+            message: "Adress updated",
+            error: false,
+            success: true
+        })
 
 
     } catch (error) {
@@ -81,32 +81,32 @@ export const updateAdressController = async (req, res) => {
         })
     }
 }
-export const deleteAdressController= async(req,res)=>{
+export const deleteAdressController = async (req, res) => {
     try {
-        const userId =req.userId
-        const {_id}=req.body
-        const disableAdress= await AddressModel.updateOne(
+        const userId = req.userId
+        const { _id } = req.body
+        const disableAdress = await AddressModel.updateOne(
             {
-                _id:_id,
+                _id: _id,
                 userId
             },
             {
-                status:false
+                status: false
             }
         )
         return res.json({
-            message:"deleted",
-            error:false,
-            success:true,
-            data:disableAdress
+            message: "deleted",
+            error: false,
+            success: true,
+            data: disableAdress
         })
     } catch (error) {
         res.status(500).json({
-            error:error.message || error,
-            success:false,
-            error:true
+            error: error.message || error,
+            success: false,
+            error: true
         })
 
-        
+
     }
 }

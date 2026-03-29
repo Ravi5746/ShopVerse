@@ -35,7 +35,7 @@ Axios.interceptors.response.use(
 
                  if(newAccessToken){
                     originRequest.headers.Authorization=`bearer ${newAccessToken}`
-                    return Axios[originRequest]
+                    return Axios(originRequest)
 
                  }
 
@@ -55,7 +55,7 @@ const refreshAccessToken=async(refreshToken)=>{
         })
         const accessToken= response.data.data.accessToken
         localStorage.setItem("accessToken",accessToken)
-        console.log(response)
+        return accessToken;
     }
     catch(error){
         console.log(error)

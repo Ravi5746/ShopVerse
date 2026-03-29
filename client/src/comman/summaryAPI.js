@@ -1,5 +1,6 @@
 
-export const baseURL = "http://localhost:8000/"
+export const baseURL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000/"
+
 const SummaryAPI = {
     register: {
         url: 'api/user/register',
@@ -169,9 +170,23 @@ const SummaryAPI = {
     get_orderDetails:{
         url:'/api/order/get-order',
         method:'get'
+    },
+    createReview: {
+        url: '/api/review/create',
+        method: 'post'
+    },
+    getProductReviews: {
+        url: '/api/review/product/', // will append id dynamically or provide id in body?
+        method: 'get'
+    },
+    markHelpful: {
+        url: '/api/review/helpful/',
+        method: 'post'
+    },
+    getRatingStats: {
+        url: '/api/review/stats/',
+        method: 'get'
     }
-
-
 
 }
 

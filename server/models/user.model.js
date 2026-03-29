@@ -9,9 +9,9 @@ const userSchema = new mongoose.Schema({
         required: [true, "provide email"],
         unique: true
     },
-    password:{
-        type:String,
-        required:[true,"provide password"]
+    password: {
+        type: String,
+        required: [true, "provide password"]
 
     },
     avatar: {
@@ -47,24 +47,24 @@ const userSchema = new mongoose.Schema({
         type: mongoose.Schema.ObjectId,
         ref: 'Cartproduct'
     }],
-    order_history:[{
-        type:mongoose.Schema.ObjectId,
-        ref:'order'
+    order_history: [{
+        type: mongoose.Schema.ObjectId,
+        ref: 'order'
     }],
-    forgot_password_otp:{
-        type:String,
-        default:null
+    forgot_password_otp: {
+        type: String,
+        default: null
     },
-    forgot_password_expiry:{
-        type:Date,
-        default:""
+    forgot_password_expiry: {
+        type: Date,
+        default: ""
     },
-    role:{
-        type:String,
-        enum:["USER","ADMIN"],
-        default:"USER"
+    role: {
+        type: String,
+        enum: ["USER", "ADMIN"],
+        default: "USER"
     }
 
-},{timestamps:true})
-const UserModel =mongoose.model('User',userSchema)
+}, { timestamps: true })
+const UserModel = mongoose.model('User', userSchema)
 export default UserModel

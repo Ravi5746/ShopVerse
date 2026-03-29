@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import AxiosToastError from '../utils/AxiosToasterError'
 import Axios from '../utils/Custom_Axios'
 import SummaryAPI from '../comman/summaryAPI'
-import { FaAngleRight, FaAngleLeft } from "react-icons/fa";
+import { FaAngleRight, FaAngleLeft, FaStar } from "react-icons/fa";
 import { DisplaypriceinRupees } from '../utils/DisplaypriceInRupees'
 import Divider from '../components/Divider'
 import image1 from '../assets/10_minute_delivery.avif'
@@ -11,6 +11,8 @@ import image2 from '../assets/Best_Prices_Offers.png'
 import image3 from '../assets/cart_basket.png'
 import { pricewithDiscount } from '../utils/pricewithDiscount'
 import AddTocartButton from '../components/AddTocartButton'
+import ReviewList from '../components/ReviewList'
+
 const ProductDisplay = () => {
   const params = useParams()
   let productId = params?.product?.split("-").slice(-1)[0]
@@ -54,7 +56,8 @@ const ProductDisplay = () => {
     imageContainer.current.scrollLeft += 100
   }
   return (
-    <section className='container mx-auto  p-4 grid lg:grid-cols-2 bg--white'>
+    <section className='container mx-auto p-4'>
+      <div className='grid lg:grid-cols-2 bg-white'>
       {/* Left part */}
       <div className=''>
         {/* big image */}
@@ -133,6 +136,13 @@ const ProductDisplay = () => {
       <div className='p-4 lg:pl-7 text-base lg:text-lg' >
         <p className='bg-green-300 w-fit rounded-full px-2'>10 Min</p>
         <h2 className='text-lg font-semibold lg:text-3xl'>{data.name}</h2>
+        {data.ratings && data.ratings.count > 0 && (
+          <div className='flex items-center gap-1 my-1'>
+            <FaStar className='text-yellow-500' />
+            <span className='font-semibold'>{data.ratings.average}</span>
+            <span className='text-gray-500 text-sm'>({data.ratings.count} reviews)</span>
+          </div>
+        )}
         <p className=''>{data.unit}</p>
         <Divider />
         <div>
@@ -236,6 +246,10 @@ const ProductDisplay = () => {
         </div>
 
       </div>
+      </div>
+
+      {/* Reviews Section */}
+      <ReviewList productId={productId} />
     </section>
   )
 }
